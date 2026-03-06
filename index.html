@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Conflitos Eternos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="favicom.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NOISE TEXTURE -->
+<div class="noise"></div>
+
+<!-- PARTICLES -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-title">CONFLITOS ETERNOS</div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-sub">CARREGANDO O CAMPO DE BATALHA…</div>
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="audio/theme-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-logo">
+  <img src="favicom.png" alt="borboleta" style="height:36px; width:auto; filter:drop-shadow(0 0 6px #c8001a99);">
+</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#personagens">Personagens</a></li>
+    <li><a href="#historia">História</a></li>
+    <li><a href="#gameplay">Gameplay</a></li>
+    <li><a href="#san-vertigo">San Vértigo</a></li>
+  </ul>
+</nav>
+
+<!-- FLOATING BUTTONS -->
+<div class="fab-group">
+  <button class="fab" id="musicBtn">🎵 Música</button>
+  <button class="fab" id="topBtn">⬆ Topo</button>
+</div>
+
+<!-- ══════════════════════ HERO ══════════════════════ -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-vignette"></div>
+  <div class="hero-divider"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">VoidPixel Studios · 2026</p>
+    <h1 class="hero-title">Conflitos<br><span class="word-blood">Eternos</span></h1>
+    <p class="hero-subtitle">Entre Amores e Guerras</p>
+    <div class="hero-badge">Em Desenvolvimento</div>
+    <div class="hero-scroll">
+      <span>Role para explorar</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+  <div class="hero-capa reveal">
+    <img src="Imagens/CAPA1.png" alt="Conflitos Eternos Capa">
+  </div>
+</section>
+
+<!-- ══════════════════════ PERSONAGENS ══════════════════════ -->
+<section id="personagens">
+  <p class="section-label reveal">Elenco</p>
+  <h2 class="section-title reveal">Personagens</h2>
+  <div class="section-divider reveal"></div>
+  <div class="cards">
+    <div class="card reveal reveal-delay-1" onclick="openModal('Jhonsonn','Soldado marcado pela guerra.')">
+      <img src="Imagens/Jhonsonn.jpg" alt="Jhonsonn">
+      <div class="card-info">
+        <div class="card-name">Jhonsonn</div>
+        <div class="card-role">Soldado · Protagonista</div>
+        <div class="card-btn">Ver Perfil →</div>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-2" onclick="openModal('Elara','Esposa de Jhonsonn, Símbolo de esperança.')">
+      <img src="Imagens/Elena.jpg" alt="Elara">
+      <div class="card-info">
+        <div class="card-name">Elara</div>
+        <div class="card-role">Esposa · Símbolo de Esperança</div>
+        <div class="card-btn">Ver Perfil →</div>
+      </div>
+    </div>
+    <div class="card reveal reveal-delay-3" onclick="openModal('General Morduck','Ditador implacável.')">
+      <img src="Imagens/General.jpg" alt="Morduck">
+      <div class="card-info">
+        <div class="card-name">Morduck</div>
+        <div class="card-role">General · Antagonista</div>
+        <div class="card-btn">Ver Perfil →</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ HISTÓRIA ══════════════════════ -->
+<section id="historia">
+  <div class="historia-inner">
+    <p class="section-label reveal">Narrativa</p>
+    <h2 class="section-title reveal">História</h2>
+    <div class="section-divider reveal"></div>
+    <p class="historia-lore reveal">Uma guerra que separou o amor e criou heróis.</p>
+    <div class="historia-body reveal">
+      <p>Em um mundo consumido pela guerra e marcado pela destruição, nasce a história de <strong>Jhonsonn Maverick</strong>, um soldado reconhecido por sua coragem, disciplina e habilidades excepcionais em combate. Antes do conflito transformar tudo em cinzas, Jhonsonn levava uma vida simples e significativa ao lado de sua esposa, <strong>Elara</strong>, em uma pequena cidade pacífica no país de Valeria.</p>
+      <br>
+      <p>A vida de Jhonsonn era guiada pelo amor, pela lealdade à sua terra e pelo desejo de proteger aquilo que mais importava. No entanto, essa tranquilidade escondia uma ameaça crescente. Um império rival, <strong>Zerathia</strong>, começava a se expandir agressivamente, movido pela ambição e pela sede de poder. No centro desse império estava <strong>Murdock</strong>, uma figura implacável, estrategista e fria, cuja visão de dominação não deixava espaço para misericórdia.</p>
+      <br>
+      <p>Quando a guerra explode, Jhonsonn é convocado para lutar na linha de frente, acreditando que sua missão seria breve e que Valeria permaneceria protegida. Mas o conflito se revela brutal, estratégico e devastador. Ataques coordenados, cidades arrasadas e vilas inteiras destruídas se tornam parte da nova realidade daquele mundo em colapso.</p>
+      <br>
+      <p>Em meio a explosões, tiroteios e emboscadas mortais, Jhonsonn luta não apenas por dever, mas pelo amor que deixou para trás. Cada batalha o transforma, moldando sua mente e sua alma em meio ao caos. Enquanto sua reputação cresce no campo de batalha, o nome Jhonsonn Maverick passa a ser conhecido tanto como símbolo de resistência quanto como uma força implacável contra Zerathia.</p>
+      <br>
+      <p><em>Confronto Eterno: Entre o Amor e Guerra</em> é mais do que um jogo de ação 2D. É uma narrativa intensa sobre amor, perda, sacrifício e as consequências da guerra. Em um mundo onde a vitória pode ter um preço alto demais, o jogador é convidado a viver uma jornada profunda, emocional e inesquecível.</p>
+    </div>
+
+    <div class="timeline reveal" style="margin-top:80px;">
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Início da Guerra</div>
+          <div class="timeline-text">O império de Zerathia invade o país Valeria, dando início ao conflito.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Queda de BucsBurg</div>
+          <div class="timeline-text">A capital de Valeria (BucsBurg) é tomada, forçando Jhonsonn a se juntar ao exército Valeriano.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Resistência Formada</div>
+          <div class="timeline-text">Jhonsonn se junta ao exército para lutar contra os invasores.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Batalha de Eldoria</div>
+          <div class="timeline-text">Uma batalha crucial onde Jhonsonn enfrenta Murdock pela primeira vez.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Revelação do Passado</div>
+          <div class="timeline-text">Jhonsonn descobre segredos sobre sua família e o verdadeiro motivo da guerra.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-event">Confronto Final</div>
+          <div class="timeline-text">O confronto épico entre Jhonsonn e Murdock que decidirá o destino do mundo.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cinematic-banner reveal">
+      <img src="Imagens/CAPA2.png" alt="Conflitos Eternos Cena">
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ GAMEPLAY ══════════════════════ -->
+<section id="gameplay">
+  <p class="section-label reveal">Mecânicas</p>
+  <h2 class="section-title reveal">Gameplay</h2>
+  <div class="section-divider reveal"></div>
+
+  <div class="gameplay-grid">
+    <div class="gp-card reveal reveal-delay-1">
+      <span class="gp-icon">⚔️</span>
+      <div class="gp-title">Combate 2D Dinâmico</div>
+      <ul class="gp-text">
+        <li>Armas de fogo e corpo a corpo</li>
+        <li>Movimentação ágil e fluida</li>
+        <li>Inimigos com comportamentos únicos</li>
+        <li>Coberturas, altura e rotas alternativas</li>
+      </ul>
+    </div>
+    <div class="gp-card reveal reveal-delay-2">
+      <span class="gp-icon">🧠</span>
+      <div class="gp-title">Progressão e Evolução</div>
+      <ul class="gp-text">
+        <li>Desbloqueio de novas habilidades</li>
+        <li>Melhoria de armas</li>
+        <li>Resistência, força e precisão</li>
+        <li>Crescimento refletido na narrativa</li>
+      </ul>
+    </div>
+    <div class="gp-card reveal reveal-delay-3">
+      <span class="gp-icon">🌍</span>
+      <div class="gp-title">Exploração e Ambientação</div>
+      <ul class="gp-text">
+        <li>Mapas 2D interconectados</li>
+        <li>Cidades destruídas e campos abandonados</li>
+        <li>Regiões dominadas pelo inimigo</li>
+        <li>Recursos e fragmentos de história</li>
+      </ul>
+    </div>
+    <div class="gp-card reveal reveal-delay-4">
+      <span class="gp-icon">🎯</span>
+      <div class="gp-title">Missões e Objetivos</div>
+      <ul class="gp-text">
+        <li>Missões principais focadas na narrativa</li>
+        <li>Desafios secundários opcionais</li>
+        <li>Confrontos estratégicos e intensos</li>
+        <li>Tensão constante de guerra e sacrifício</li>
+      </ul>
+    </div>
+    <div class="gp-card reveal reveal-delay-1" style="grid-column:span 2">
+      <span class="gp-icon">🎧</span>
+      <div class="gp-title">Clima e Emoção</div>
+      <p class="gp-text" style="list-style:none; padding:0;">Trilha sonora intensa e melancólica, efeitos sonoros realistas e momentos de silêncio que reforçam o peso emocional da jornada. Tudo foi pensado para fazer o jogador <em>sentir</em> o impacto da guerra, não apenas jogá-la.</p>
+    </div>
+  </div>
+
+  <div class="banner-row">
+    <div class="banner-img-wrap reveal reveal-delay-1">
+      <img src="Imagens/Gameplay2.jpg" alt="Gameplay 1">
+    </div>
+    <div class="banner-img-wrap reveal reveal-delay-2">
+      <img src="Imagens/Gameplay3.png" alt="Gameplay 2">
+    </div>
+    <div class="banner-img-wrap reveal reveal-delay-3">
+      <img src="Imagens/Gameplay1.png" alt="Gameplay 3">
+    </div>
+  </div>
+  <p class="ilustrativa reveal">Imagens Ilustrativas</p>
+
+  <div class="controls-bar reveal" style="margin-top:40px;">
+    <kbd>W A S D</kbd>
+    <span>— Movimentar o personagem</span>
+    <kbd>↑ ↓ ← →</kbd>
+    <span>— Atacar</span>
+  </div>
+  <p class="warning-strip reveal">⚠ Cuidado Para Não Viciar</p>
+</section>
+
+<!-- ══════════════════════ SAN VÉRTIGO ══════════════════════ -->
+<section id="san-vertigo">
+  <p class="section-label reveal">Cenário</p>
+  <h2 class="section-title reveal">San Vértigo</h2>
+  <div class="section-divider reveal"></div>
+
+  <div class="sv-grid">
+    <div>
+      <div class="sv-text reveal">
+        <p><strong>San Vértigo</strong> foi fundada na época da Expansão Valeriana, aproximadamente no ano 1147, quando o Reino de Valeria avançava além da capital BucsBurg, situada a cerca de 50 km de distância.</p>
+        <p>Diferente de outras cidades erguidas por ambição ou riqueza, San Vértigo nasceu por necessidade. Sua posição estratégica servia como ponto de descanso para viajantes, comerciantes e mensageiros que transitavam entre BucsBurg e as regiões vizinhas.</p>
+
+        <div class="sv-subtitle">Uma Cidade Comum, Mas Viva</div>
+        <p>San Vértigo nunca foi uma cidade rica nem grandiosa. Não possuía muralhas imponentes, palácios ou tecnologias avançadas. Era formada por ruas simples, casas de pedra, pequenos mercados e praças onde todos se conheciam pelo nome.</p>
+        <ul class="sv-list">
+          <li>Comércio local</li>
+          <li>Agricultura nas áreas próximas</li>
+          <li>Serviços para viajantes</li>
+        </ul>
+
+        <div class="sv-subtitle">O Lugar Onde Tudo Começou</div>
+        <p>Para o personagem principal, San Vértigo não era apenas um ponto no mapa. Era lar. Foi ali que ele cresceu, aprendeu valores básicos, construiu amizades e teve seus primeiros conflitos. Cada esquina carrega uma lembrança. Cada rosto conhecido, uma história compartilhada.</p>
+
+        <div class="sv-subtitle">Ligação com BucsBurg</div>
+        <p>Por estar próxima da capital, San Vértigo sempre viveu à sombra de BucsBurg. Decisões tomadas longe dali ainda assim afetavam a cidade, mostrando ao protagonista, desde cedo, que o mundo era maior — e mais injusto — do que seu pequeno lar. Essa proximidade foi o que, mais tarde, o empurrou para fora de San Vértigo… e deu início à sua jornada.</p>
+
+        <div class="sv-subtitle">San Vértigo Hoje</div>
+        <p>San Vértigo segue sendo uma cidade simples, quase esquecida pelos grandes registros históricos. Mas para o personagem principal, ela representa o ponto de partida, o lugar onde tudo começou, e para onde ele sempre pode — ou não — voltar.</p>
+      </div>
+    </div>
+    <div class="sv-image-side reveal reveal-delay-2">
+      <div class="sv-image-wrap">
+        <img src="Imagens/SanVertigo.png" alt="San Vértigo">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VoidPixel Studios</div>
+  <div class="footer-tagline">Forjando mundos · Contando histórias</div>
+  <div class="footer-copy">© 2026 VoidPixel Studios · Todos os direitos reservados</div>
+</footer>
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <div class="modal-label">Personagem</div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div class="modal-divider"></div>
+    <p class="modal-text" id="modalText"></p>
+    <button class="modal-close" onclick="closeModal()">Fechar</button>
+    <div class="modal-corner"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
